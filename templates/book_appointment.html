@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Book Your Appointment</h1>
+    </header>
+
+    <main>
+        <form method="POST" action="/book-appointment">
+            <label>Select Doctor</label>
+            <select name="doctor_id" required>
+                <option value="">Choose Doctor</option>
+                {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}">
+                        {{ doctor.name }} - {{ doctor.specialization }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Appointment Date</label>
+            <input type="date" name="appointment_date" required>
+
+            <label>Appointment Time</label>
+            <input type="time" name="appointment_time" required>
+
+            <button type="submit" class="btn">Confirm Appointment</button>
+        </form>
+
+        <a href="/patient-dashboard">Back to Dashboard</a>
+    </main>
+</body>
+</html>
